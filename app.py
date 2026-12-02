@@ -11,93 +11,17 @@ feature_columns = saved_data["feature_columns"]
 
 # Application configuration
 st.set_page_config(
-    page_title="Credit Risk Review",
+    page_title="Credit Default Predictor",
     page_icon="🏦",
-    layout="wide"
+    layout="centered"
 )
 
-# ------------------------------------------------------------
-# Visual design: independent banking-inspired navy / blue / red
-# ------------------------------------------------------------
-st.markdown(
-    """
-    <style>
-      .stApp { background: #F4F7FB; }
-      [data-testid="stHeader"] { background: rgba(244,247,251,0.92); }
-      .brandbar {
-        background: #012169; color: white; padding: 10px 18px;
-        border-radius: 10px; margin-bottom: 18px;
-        display: flex; align-items: center; justify-content: space-between;
-      }
-      .brandname { font-size: 17px; font-weight: 750; letter-spacing: .2px; }
-      .brandtag { color: #DCE8FA; font-size: 12px; }
-      .hero {
-        background: linear-gradient(105deg, rgba(1,33,105,.97), rgba(0,94,184,.88));
-        padding: 26px 30px; border-radius: 14px; color: white;
-        margin-bottom: 18px; border-bottom: 5px solid #E31837;
-      }
-      .hero h1 { color: white; margin: 0 0 8px 0; font-size: 2rem; }
-      .hero p { color: #EAF2FF; margin: 0; font-size: 1rem; }
-      div.stButton > button[kind="primary"] {
-        background: #E31837; border-color: #E31837; color: white;
-        border-radius: 8px; font-weight: 650;
-      }
-      div.stButton > button[kind="primary"]:hover {
-        background: #B5122B; border-color: #B5122B; color: white;
-      }
-      [data-testid="stMetric"] {
-        background: white; border: 1px solid #DCE4EF;
-        padding: 16px; border-radius: 12px;
-      }
-      div[data-testid="stExpander"] {
-        background: white; border: 1px solid #E1E8F0; border-radius: 10px;
-      }
-      .notice {
-        background: #FFF4F5; border-left: 5px solid #E31837;
-        color: #243247; padding: 12px 15px; border-radius: 7px;
-      }
-      section[data-testid="stSidebar"] { background: #EAF0F8; }
-      @media (prefers-color-scheme: dark) {
-        .stApp { background: #0E1726; }
-        [data-testid="stMetric"] { background: #172438; }
-        .notice { background: #2A2027; color: #F7E9EC; }
-        section[data-testid="stSidebar"] { background: #111E31; }
-      }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
+# Application heading
+st.title("🏦 Credit Default Prediction System")
 
-st.markdown(
-    """
-    <div class="brandbar">
-      <div class="brandname">CREDIT RISK REVIEW</div>
-      <div class="brandtag">MODEL A&nbsp;&nbsp; | &nbsp;&nbsp;RISK ANALYTICS</div>
-    </div>
-    <div class="hero">
-      <h1>Understand credit risk with data.</h1>
-      <p>A machine-learning prototype for estimating next-month credit-card default risk.</p>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
-
-# Decorative editorial photograph from Unsplash; it does not affect predictions.
-hero_image = (
-    "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab"
-    "?auto=format&fit=crop&w=1800&q=85"
-)
-st.image(
-    hero_image,
-    caption="Modern financial-district architecture · Photo via Unsplash",
-    use_container_width=True,
-)
-
-st.markdown(
-    '<div class="notice"><b>Educational prototype:</b> This model estimates '
-    'the probability of credit-card payment default next month. It is not a '
-    'loan-approval system and must not be used to make real lending decisions.</div>',
-    unsafe_allow_html=True,
+st.write(
+    "Enter customer information to estimate "
+    "the probability of credit card default."
 )
 
 st.divider()
@@ -207,14 +131,3 @@ if st.button("Predict Credit Default", type="primary"):
         "This is an educational prototype, not a "
         "real credit approval or lending decision."
     )
-
-st.markdown(
-    """
-    <hr>
-    <div style="text-align:center; color:#64748B; font-size:12px; padding:10px 0;">
-      Independent educational project · Inspired by a navy, blue and red banking palette
-      · Not affiliated with Bank of America
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
